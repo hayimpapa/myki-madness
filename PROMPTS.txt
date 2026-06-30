@@ -1,0 +1,108 @@
+================================================================================
+MYKI MADNESS — FULL BUILD PROMPT
+Week 17 of "52 apps in 52 weeks before I turn 52" by Hey I'm Papa
+================================================================================
+
+Build "Myki Madness" — a dodge-and-run game where you're racing to catch a
+Melbourne tram before the doors close.
+
+Standalone React app, own GitHub repo, deployable to Vercel.
+
+CONCEPT:
+The player character runs along a Melbourne tram platform towards a tram with
+its doors closing. Obstacles in the way: tourists with wheelie luggage,
+pigeons, buskers, and trams sliding through. You weave around them to reach the
+doors before they shut. Charming, comedic, recognisably Melbourne.
+
+TECH STACK:
+- React + Vite
+- Canvas API for all game rendering
+- No external image files — draw everything in code using Canvas 2D drawing
+  primitives
+- Tailwind CSS for any UI outside the canvas
+- Vercel-ready with vite.config.js
+
+--------------------------------------------------------------------------------
+CONTROLS:
+- Desktop: UP / DOWN arrow keys (or W / S) to move player between lanes,
+  LEFT / RIGHT not needed — player auto-runs forward, obstacles scroll towards
+  them
+- Mobile: Swipe up / down to change lanes, or tap upper/lower half of screen
+- Game starts on first key press or tap
+
+--------------------------------------------------------------------------------
+GAME MECHANICS:
+- 3 horizontal lanes on the platform (top, middle, bottom)
+- Player auto-runs forward (visually stays centre-screen, world scrolls left)
+- Obstacles spawn from the right, scroll left, player switches lanes to dodge
+- Tapping your Myki card on a reader (small yellow podiums scattered on the
+  platform) gives +20 points and a brief speed boost — optional bonus
+- Tram doors visible at the far left, slowly closing as a progress bar/timer
+  depletes
+- Reaching the doors before they close = level win, "ALL ABOARD!" and move to
+  next level (slightly faster)
+- Colliding with an obstacle = lose 1 life (3 lives, heart icons top-left)
+- Doors close before you reach them, OR all lives lost = game over
+- Score = distance run + bonuses
+- High score saved to localStorage
+
+DIFFICULTY SCALING:
+- Each level: scroll speed increases, door-close timer shortens slightly
+- More obstacles spawn simultaneously after level 2
+- Level 5+: a second tram occasionally cuts across in the background as a
+  visual distraction (not a hazard)
+- Cap difficulty at a reasonable maximum
+
+--------------------------------------------------------------------------------
+VISUALS — draw ALL characters and objects using Canvas 2D drawing primitives
+only. No emoji substitutes for main characters. Draw every detail explicitly as
+shapes, arcs, lines, and fills.
+
+PLAYER CHARACTER (commuter):
+- Average build, slightly hunched-forward running pose
+- Dark grey knee-length overcoat, navy scarf flowing behind, dark trousers,
+  ankle boots
+- Round head, light tan skin, determined expression, short dark tousled hair
+- Carries a takeaway coffee cup (white cup, brown lid, to-go sleeve band)
+- Running cycle, lane-switch lean, hit stumble with flying coffee + droplets +
+  red flash, myki-tap arm extend + green checkmark + speed lines, win triumph
+  pose with cup overhead
+
+OBSTACLES:
+- Tourist with wheelie luggage (bright rain jacket, sunhat, camera strap,
+  trailing suitcase with wheels)
+- Pigeon (grey body, beak, orange legs, pecks then flies across lanes)
+- Busker (guitar, open case with coins, strumming arm, full lane)
+- Myki reader podium (yellow, dark screen, pulsing "touch here" — bonus)
+
+BACKGROUND:
+- Overcast grey-blue sky gradient
+- Grey concrete platform with dashed yellow tactile safety line
+- Parallax skyline silhouettes (Eureka Tower, Flinders Street dome)
+- Tram tracks + overhead wires with pantograph connectors
+- Target tram far left, green & yellow, doors sliding shut, "DOOR CLOSING"
+  flashing light
+
+SOUND (Web Audio API only, no files):
+- Lane switch footstep, collision boing + descending tone, myki beep-boop,
+  level-win three-note chime, game-over descending tone + door whoosh-clunk
+
+UI ELEMENTS:
+- Score top centre, high score top right, 3 hearts top left, door-close timer
+  bar along the top (red in final 25%), level indicator under the score
+
+START SCREEN:
+- Title "Myki Madness", subtitle "Don't miss your tram! 🚊", animated running
+  character, "Tap or press any key to start"
+
+GAME OVER SCREEN:
+- "MISSED IT!" (doors closed) or "OUT OF LIVES!", final score, level reached,
+  high score, defeated pose, "Try Again"
+
+ABOUT THIS BUILD TAB:
+- The Problem / The Approach / The Prompt / What Got Built / What I'd Do
+  Differently / GitHub Link — all editable, saved to localStorage
+
+FILES TO CREATE:
+- PROMPTS.txt, README.md, vite.config.js (base './' for Vercel)
+================================================================================
